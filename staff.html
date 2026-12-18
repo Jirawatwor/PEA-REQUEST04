@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบเจ้าหน้าที่ – PEA REQUEST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .staff-wrap {
+      padding-block: 2rem 3.5rem;
+    }
+
+    .staff-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border-strong);
+      border-top: 5px solid var(--pea-gold);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 2rem);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .auth-box {
+      max-width: 480px;
+      margin-inline: auto;
+    }
+
+    .staff-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 0.75rem;
+    }
+
+    .staff-tab-btn {
+      flex: 1;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-bg);
+      color: var(--color-text);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .staff-tab-btn.is-active {
+      background: var(--pea-purple);
+      border-color: var(--pea-purple);
+      color: #FFFFFF;
+    }
+
+    .staff-notice {
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--pea-gold-soft);
+      border: 1px solid rgba(181, 134, 31, 0.4);
+      font-size: var(--text-sm);
+      margin-bottom: 1rem;
+    }
+
+    .staff-alert {
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
+      margin-top: 0.85rem;
+    }
+
+    .staff-alert.is-error {
+      background: #FEF2F2;
+      border: 1px solid rgba(185, 28, 28, 0.25);
+      color: #991B1B;
+    }
+
+    .staff-alert.is-ok {
+      background: #F0FDF4;
+      border: 1px solid rgba(22, 163, 74, 0.25);
+      color: #166534;
+    }
+
+    .dash-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .dash-head > div:first-child {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .dash-head-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+
+    .dash-head-actions button {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .dash-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-tile {
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+    }
+
+    .stat-tile strong {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--pea-purple-deep);
+    }
+
+    .dash-section {
+      margin-top: 1.5rem;
+    }
+
+    .dash-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+    }
+
+    .dash-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+      min-width: 820px;
+    }
+
+    .dash-table th,
+    .dash-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--color-border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .dash-table th {
+      background: #FAF5FC;
+      color: var(--pea-purple-deep);
+      font-weight: 700;
+    }
+
+    .user-actions {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .user-actions button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      min-height: 32px;
+      padding: 0 0.7rem !important;
+      font-size: 0.78rem !important;
+      line-height: 1;
+      border-radius: var(--radius-sm);
+      box-sizing: border-box;
+      white-space: nowrap;
+    }
+
+    .btn-danger-user {
+      border: 1px solid #FCA5A5;
+      background: #FEF2F2;
+      color: #991B1B;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger-user:hover {
+      background: #DC2626;
+      border-color: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .role-select {
+      padding: 0.28rem 0.5rem;
+      border: 1px solid var(--color-border-strong);
+      border-radius: 6px;
+      background: var(--color-white);
+      color: var(--pea-purple-deep);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .role-badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #F3EBF6;
+      color: var(--pea-purple-deep);
+    }
+
+    .role-badge.is-admin {
+      background: var(--pea-purple);
+      color: #FFFFFF;
+    }
+
+    .role-badge.is-pending {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .role-badge.is-ok {
+      background: #DCFCE7;
+      color: #166534;
+    }
+
+    .dash-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .dash-toolbar input {
+      flex: 1 1 240px;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .log-list {
+      display: grid;
+      gap: 0.45rem;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 0.75rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-bg);
+      font-size: 0.82rem;
+    }
+
+    /* เอาจุดสีขาวเล็กๆ บนแถบเมนูออก */
+    .main-nav .nav-list,
+    .main-nav .nav-list li,
+    .main-nav .nav-item,
+    .main-nav .nav-link {
+      list-style: none !important;
+      margin: 0;
+      padding: 0;
+    }
+
+    .main-nav .nav-list::before,
+    .main-nav .nav-list::after,
+    .main-nav .nav-item::before,
+    .main-nav .nav-item::after,
+    .main-nav .nav-link::before,
+    .main-nav .nav-link::after {
+      content: none !important;
+      display: none !important;
+    }
+
+    .main-nav .nav-link {
+      padding: 0.45rem 0.75rem;
+    }
+
+    /* แก้ .container ที่ถูกตั้งเป็น flex ใน main.css */
+    main.staff-wrap {
+      display: block !important;
+      width: 100%;
+    }
+
+    .staff-card {
+      display: block;
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+    }
+
+    .staff-card.auth-box {
+      max-width: 480px;
+    }
+
+    /* บังคับให้ hidden ซ่อนจริง แม้มี class อื่นทับ */
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .dash-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .dash-head-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="main-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html">
+        <img
+          class="brand-icon"
+          src="assets/img/pea-logo.png"
+          alt="ตราสัญลักษณ์การไฟฟ้าส่วนภูมิภาค"
+          onerror="this.style.display='none'"
+        />
+        <span class="brand-info">
+          <span class="brand-name">PEA REQUEST</span>
+          <span class="brand-subtitle">ระบบจัดการคำร้องสำหรับเจ้าหน้าที่</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list" style="display: contents;">
+          <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+          <li class="nav-item"><a class="nav-link" href="request.html">ยื่นคำร้อง (ปบ.12)</a></li>
+          <li class="nav-item"><a class="nav-link" href="track.html">ติดตามคำร้อง</a></li>
+          <li class="nav-item"><a class="nav-link active" href="staff.html">เจ้าหน้าที่</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container staff-wrap">
+    <!-- มุมมอง: เข้าสู่ระบบ / สมัครสมาชิกเจ้าหน้าที่ -->
+    <section id="auth-view" class="staff-card auth-box" aria-label="เข้าสู่ระบบเจ้าหน้าที่">
+      <h1 style="margin:0 0 0.25rem;color:var(--pea-purple-deep);font-size:var(--text-xl);">
+        พื้นที่สำหรับเจ้าหน้าที่ PEA
+      </h1>
+      <p style="margin:0 0 1.25rem;font-size:var(--text-sm);color:var(--color-text-muted);">
+        เฉพาะบุคลากรการไฟฟ้าส่วนภูมิภาคสาขาหาดใหญ่ที่ได้รับอนุมัติแล้วเท่านั้น
+      </p>
+
+      <div class="staff-tabs" role="tablist">
+        <button type="button" class="staff-tab-btn is-active" data-auth-tab="login">เข้าสู่ระบบ</button>
+        <button type="button" class="staff-tab-btn" data-auth-tab="register">สมัครบัญชีเจ้าหน้าที่</button>
+      </div>
+
+      <!-- ฟอร์มเข้าสู่ระบบ -->
+      <form id="login-form" class="pea-form">
+        <div class="staff-notice">
+          <strong>บัญชีแอดมินสำหรับทดสอบ:</strong> รหัสพนักงาน <code>admin</code> / รหัสผ่าน <code>pea1234</code>
+        </div>
+        <label class="pea-field">
+          <span>รหัสพนักงาน / Username</span>
+          <input type="text" id="login-username" required autocomplete="username" placeholder="เช่น admin หรือ 509709" />
+        </label>
+        <label class="pea-field">
+          <span>รหัสผ่าน</span>
+          <input type="password" id="login-password" required autocomplete="current-password" placeholder="กรอกรหัสผ่าน" />
+        </label>
+        <button type="submit" id="btn-login" class="btn-primary" style="width:100%;">เข้าสู่ระบบเจ้าหน้าที่</button>
+        <div id="login-msg"></div>
+      </form>
+
+      <!-- ฟอร์มสมัครสมาชิกเจ้าหน้าที่ -->
+      <form id="register-form" class="pea-form" hidden>
+        <div class="staff-notice">
+          <strong>การป้องกันบุคคลภายนอก:</strong> ต้องใช้ <strong>รหัสเชิญเจ้าหน้าที่</strong> (เดโม: <code>PEA-HYA-2026</code>) และรอผู้ดูแลระบบกดอนุมัติก่อนจึงจะเข้าสู่ระบบได้
+        </div>
+        <label class="pea-field">
+          <span>รหัสพนักงาน / Username</span>
+          <input type="text" id="reg-username" required placeholder="เช่น 509709 (ภาษาอังกฤษ/ตัวเลข 4-20 ตัว)" />
+        </label>
+        <label class="pea-field">
+          <span>ชื่อ-นามสกุล</span>
+          <input type="text" id="reg-fullname" required placeholder="เช่น นายสมชาย ใจดี" />
+        </label>
+        <label class="pea-field">
+          <span>แผนก / ตำแหน่ง</span>
+          <input type="text" id="reg-dept" value="ปฏิบัติการและบำรุงรักษา" required />
+        </label>
+        <label class="pea-field">
+          <span>รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</span>
+          <input type="password" id="reg-password" minlength="6" required placeholder="ตั้งรหัสผ่าน" />
+        </label>
+        <label class="pea-field">
+          <span>ยืนยันรหัสผ่าน</span>
+          <input type="password" id="reg-password2" minlength="6" required placeholder="กรอกรหัสผ่านอีกครั้ง" />
+        </label>
+        <label class="pea-field">
+          <span>รหัสเชิญเจ้าหน้าที่ (Staff Invite Code)</span>
+          <input type="password" id="reg-invite" required placeholder="ขอรหัสจากหัวหน้าแผนก / แอดมิน" />
+        </label>
+        <button type="submit" id="btn-register" class="btn-primary" style="width:100%;">ส่งคำขอสมัครเจ้าหน้าที่</button>
+        <div id="register-msg"></div>
+      </form>
+    </section>
+
+    <!-- มุมมอง: แดชบอร์ดเจ้าหน้าที่ -->
+    <section id="dashboard-view" class="staff-card" hidden aria-label="แดชบอร์ดจัดการคำร้อง">
+      <div class="dash-head">
+        <div>
+          <h1 style="margin:0;color:var(--pea-purple-deep);font-size:var(--text-xl);">
+            จัดการคำร้องออนไลน์ (ปบ.12)
+          </h1>
+          <div style="font-size:var(--text-sm);color:var(--color-text-muted);margin-top:0.2rem;">
+            ผู้ใช้งาน: <strong id="current-user-name">-</strong>
+            <span id="current-user-role" class="role-badge" style="margin-left:0.35rem;">-</span>
+          </div>
+        </div>
+        <div class="dash-head-actions">
+          <button type="button" id="btn-refresh" class="btn-secondary">รีเฟรชข้อมูล</button>
+          <button type="button" id="btn-logout" class="btn-outline">ออกจากระบบ</button>
+        </div>
+      </div>
+
+      <div class="dash-stats">
+        <div class="stat-tile"><strong id="stat-total">0</strong>คำร้องทั้งหมด</div>
+        <div class="stat-tile"><strong id="stat-received">0</strong>รับเรื่องแล้ว / รอตรวจ</div>
+        <div class="stat-tile"><strong id="stat-progress">0</strong>กำลังดำเนินการ</div>
+        <div class="stat-tile"><strong id="stat-done">0</strong>เสร็จสิ้น</div>
+      </div>
+
+      <div class="dash-section">
+        <h2 style="margin:0 0 0.65rem;font-size:var(--text-lg);color:var(--pea-purple-deep);">
+          รายการคำร้องจากผู้ใช้ไฟ
+        </h2>
+        <div class="dash-toolbar">
+          <input type="text" id="req-search" placeholder="ค้นหารหัส 10 หลัก, ชื่อผู้ยื่น, เบอร์โทร หรือเรื่อง..." />
+        </div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>รหัสติดตาม</th>
+                <th>วันที่</th>
+                <th>ผู้ยื่น / เบอร์โทร</th>
+                <th>เรื่อง / พิกัด</th>
+                <th>สถานะ (อัปเดตให้ผู้ใช้ไฟเห็น)</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="requests-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- เฉพาะ Admin: จัดการบัญชีและกระจายสิทธิ์เจ้าหน้าที่ -->
+      <div id="admin-users-section" class="dash-section" hidden>
+        <h2 style="margin:0 0 0.65rem;font-size:var(--text-lg);color:var(--pea-purple-deep);">
+          อนุมัติ / กระจายสิทธิ์บัญชีเจ้าหน้าที่ (เฉพาะ Admin)
+        </h2>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>รหัสพนักงาน</th>
+                <th>ชื่อ-นามสกุล</th>
+                <th>แผนก</th>
+                <th>สิทธิ์</th>
+                <th>สถานะบัญชี</th>
+                <th>การจัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="dash-section">
+        <h2 style="margin:0 0 0.65rem;font-size:var(--text-lg);color:var(--pea-purple-deep);">
+          ประวัติการทำงาน (Audit Log)
+        </h2>
+        <div id="audit-log-list" class="log-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>การไฟฟ้าส่วนภูมิภาคสาขาหาดใหญ่</span>
+        <span>PEA REQUEST – ระบบเจ้าหน้าที่</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const API_URL = "https://script.google.com/macros/s/AKfycbyExrQY-weJmAJ-HJ6-bUybTrsX0R6TFnAS_sDgbpHcGOUiKaR6JCLjsIFbOVaG5igv/exec";
+      const REQUESTS_KEY = "pea_request_records_v1";
+      const USERS_KEY = "pea_staff_users_v1";
+      const SESSION_KEY = "pea_staff_session_v1";
+      const AUDIT_KEY = "pea_staff_audit_v1";
+      const STAFF_INVITE_CODE = "PEA-HYA-2026";
+
+      const STATUS_OPTIONS = [
+        "รับเรื่องแล้ว รอตรวจสอบ",
+        "รอตรวจสอบ / มอบหมาย",
+        "กำลังดำเนินการ",
+        "เสร็จสิ้น"
+      ];
+
+      const authView = document.getElementById("auth-view");
+      const dashView = document.getElementById("dashboard-view");
+      const loginForm = document.getElementById("login-form");
+      const registerForm = document.getElementById("register-form");
+      const loginMsg = document.getElementById("login-msg");
+      const regMsg = document.getElementById("register-msg");
+
+      const currentUserName = document.getElementById("current-user-name");
+      const currentUserRole = document.getElementById("current-user-role");
+      const requestsTbody = document.getElementById("requests-tbody");
+      const usersTbody = document.getElementById("users-tbody");
+      const adminUsersSection = document.getElementById("admin-users-section");
+      const auditLogList = document.getElementById("audit-log-list");
+      const reqSearchInput = document.getElementById("req-search");
+
+      let remoteRequestsCache = null;
+      let remoteUsersCache = null;
+      let remoteAuditCache = null;
+
+      function escapeHtml(v) {
+        return String(v ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      async function sha256(text) {
+        const buf = new TextEncoder().encode(String(text));
+        const hash = await crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(hash))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      function readJson(key, fallback) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || "null");
+          return parsed ?? fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function writeJson(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+          // ignore storage quota errors
+        }
+      }
+
+      function getSession() {
+        try {
+          const raw = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+          if (!raw?.username) return null;
+          return raw;
+        } catch {
+          return null;
+        }
+      }
+
+      function setSession(user) {
+        if (!user) {
+          sessionStorage.removeItem(SESSION_KEY);
+          return;
+        }
+        sessionStorage.setItem(
+          SESSION_KEY,
+          JSON.stringify({
+            username: user.username,
+            fullname: user.fullname,
+            role: user.role,
+            dept: user.dept,
+            token: user.token || ""
+          })
+        );
+      }
+
+      async function apiPost(action, extra = {}) {
+        const session = getSession();
+        const payload = {
+          action,
+          token: session?.token || "",
+          actor: session?.username || "",
+          ...extra
+        };
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        return res.json();
+      }
+
+      function addLocalAudit(actor, action) {
+        const logs = readJson(AUDIT_KEY, []);
+        logs.unshift({
+          at: new Date().toLocaleString("th-TH"),
+          actor,
+          action
+        });
+        writeJson(AUDIT_KEY, logs.slice(0, 100));
+      }
+
+      async function ensureDefaultAdmin() {
+        const users = readJson(USERS_KEY, []);
+        if (users.some((u) => u.username === "admin")) return;
+        const hash = await sha256("pea1234");
+        users.push({
+          username: "admin",
+          fullname: "ผู้ดูแลระบบสาขาหาดใหญ่",
+          dept: "ผู้ดูแลระบบ",
+          passwordHash: hash,
+          role: "admin",
+          status: "approved",
+          createdAt: new Date().toISOString().slice(0, 10)
+        });
+        writeJson(USERS_KEY, users);
+      }
+
+      function showMsg(el, text, isError = false) {
+        if (!el) return;
+        el.innerHTML = `<div class="staff-alert ${isError ? "is-error" : "is-ok"}">${escapeHtml(text)}</div>`;
+      }
+
+      document.querySelectorAll("[data-auth-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.getAttribute("data-auth-tab");
+          document.querySelectorAll("[data-auth-tab]").forEach((b) => {
+            b.classList.toggle("is-active", b === btn);
+          });
+          if (loginForm) loginForm.hidden = tab !== "login";
+          if (registerForm) registerForm.hidden = tab !== "register";
+          if (loginMsg) loginMsg.innerHTML = "";
+          if (regMsg) regMsg.innerHTML = "";
+        });
+      });
+
+      registerForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const regBtn = document.getElementById("btn-register");
+        const username = document.getElementById("reg-username").value.trim().toLowerCase();
+        const fullname = document.getElementById("reg-fullname").value.trim();
+        const dept = document.getElementById("reg-dept").value.trim();
+        const pass1 = document.getElementById("reg-password").value;
+        const pass2 = document.getElementById("reg-password2").value;
+        const invite = document.getElementById("reg-invite").value.trim();
+
+        if (!/^[a-z0-9._-]{4,20}$/.test(username)) {
+          showMsg(regMsg, "รหัสพนักงานต้องเป็นภาษาอังกฤษหรือตัวเลข 4-20 ตัวอักษร", true);
+          return;
+        }
+        if (pass1 !== pass2) {
+          showMsg(regMsg, "รหัสผ่านและยืนยันรหัสผ่านไม่ตรงกัน", true);
+          return;
+        }
+        if (invite !== STAFF_INVITE_CODE) {
+          showMsg(regMsg, "รหัสเชิญเจ้าหน้าที่ไม่ถูกต้อง ไม่สามารถสมัครได้", true);
+          return;
+        }
+
+        if (regBtn) regBtn.disabled = true;
+        const passwordHash = await sha256(pass1);
+
+        try {
+          const res = await apiPost("register_staff", {
+            username,
+            fullname,
+            dept,
+            passwordHash,
+            inviteCode: invite
+          });
+          if (res && res.ok === false) {
+            showMsg(regMsg, res.message || "ไม่สามารถสมัครบัญชีได้", true);
+            return;
+          }
+          registerForm.reset();
+          showMsg(regMsg, "ส่งคำขอสมัครลงฐานข้อมูลกลางเรียบร้อยแล้ว กรุณารอผู้ดูแลระบบ (Admin) กดอนุมัติ");
+          return;
+        } catch {
+          const users = readJson(USERS_KEY, []);
+          if (users.some((u) => u.username === username)) {
+            showMsg(regMsg, "รหัสพนักงานนี้ถูกสมัครไว้แล้ว (หากลืมรหัส ให้ Admin ลบยูสเดิมก่อน)", true);
+            return;
+          }
+          users.push({
+            username,
+            fullname,
+            dept,
+            passwordHash,
+            role: "officer",
+            status: "pending",
+            createdAt: new Date().toISOString().slice(0, 10)
+          });
+          writeJson(USERS_KEY, users);
+          addLocalAudit(username, `ส่งคำขอสมัครบัญชีเจ้าหน้าที่ (${fullname}) [ออฟไลน์]`);
+          registerForm.reset();
+          showMsg(regMsg, "บันทึกคำขอสมัครในเครื่องชั่วคราว (ไม่สามารถเชื่อมต่อฐานข้อมูลกลางได้)");
+        } finally {
+          if (regBtn) regBtn.disabled = false;
+        }
+      });
+
+      loginForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const loginBtn = document.getElementById("btn-login");
+        const username = document.getElementById("login-username").value.trim().toLowerCase();
+        const password = document.getElementById("login-password").value;
+
+        if (loginBtn) loginBtn.disabled = true;
+        const hash = await sha256(password);
+
+        try {
+          const res = await apiPost("login", { username, passwordHash: hash, password });
+          if (res && (res.ok === true || res.success === true || res.token || res.user)) {
+            const u = res.user || res.data || res;
+            setSession({
+              username: u.username || username,
+              fullname: u.fullname || username,
+              role: u.role || "officer",
+              dept: u.dept || "ปฏิบัติการและบำรุงรักษา",
+              token: res.token || u.token || ""
+            });
+            await renderApp();
+            return;
+          }
+          if (res && res.ok === false) {
+            showMsg(loginMsg, res.message || "เข้าสู่ระบบไม่สำเร็จ", true);
+            return;
+          }
+        } catch {
+          // fallback to local auth when remote API is unreachable
+        } finally {
+          if (loginBtn) loginBtn.disabled = false;
+        }
+
+        const users = readJson(USERS_KEY, []);
+        const user = users.find((u) => u.username === username);
+        if (!user) {
+          showMsg(loginMsg, "ไม่พบบัญชีเจ้าหน้าที่นี้ในระบบ", true);
+          return;
+        }
+        if (hash !== user.passwordHash) {
+          showMsg(loginMsg, "รหัสผ่านไม่ถูกต้อง", true);
+          return;
+        }
+        if (user.status !== "approved") {
+          showMsg(loginMsg, "บัญชีนี้ยังรออนุมัติจากผู้ดูแลระบบ (Admin) หรือถูกระงับการใช้งาน", true);
+          return;
+        }
+
+        setSession(user);
+        addLocalAudit(user.username, "เข้าสู่ระบบเจ้าหน้าที่ [ออฟไลน์]");
+        await renderApp();
+      });
+
+      document.getElementById("btn-logout")?.addEventListener("click", async () => {
+        const s = getSession();
+        if (s) {
+          try {
+            await apiPost("logout", { username: s.username });
+          } catch {
+            addLocalAudit(s.username, "ออกจากระบบ [ออฟไลน์]");
+          }
+        }
+        remoteRequestsCache = null;
+        remoteUsersCache = null;
+        remoteAuditCache = null;
+        setSession(null);
+        await renderApp();
+      });
+
+      document.getElementById("btn-refresh")?.addEventListener("click", async () => {
+        await syncRemoteDashboard(true);
+      });
+
+      reqSearchInput?.addEventListener("input", () => {
+        renderRequestsTable();
+      });
+
+      async function syncRemoteDashboard(force = false) {
+        const session = getSession();
+        if (!session) return;
+
+        try {
+          const reqRes = await apiPost("list_requests");
+          const list = reqRes?.records || reqRes?.items || reqRes?.data;
+          if (Array.isArray(list)) {
+            remoteRequestsCache = list;
+            writeJson(REQUESTS_KEY, list);
+          }
+        } catch {
+          if (force) remoteRequestsCache = null;
+        }
+
+        if (session.role === "admin") {
+          try {
+            const usrRes = await apiPost("list_users");
+            const list = usrRes?.users || usrRes?.items || usrRes?.data;
+            if (Array.isArray(list)) {
+              remoteUsersCache = list;
+              writeJson(USERS_KEY, list);
+            }
+          } catch {
+            if (force) remoteUsersCache = null;
+          }
+        }
+
+        try {
+          const logRes = await apiPost("list_audit");
+          const list = logRes?.logs || logRes?.items || logRes?.data;
+          if (Array.isArray(list)) {
+            remoteAuditCache = list;
+          }
+        } catch {
+          if (force) remoteAuditCache = null;
+        }
+
+        renderDashboard();
+      }
+
+      function renderRequestsTable() {
+        const session = getSession();
+        if (!session || !requestsTbody) return;
+
+        const all = remoteRequestsCache ?? readJson(REQUESTS_KEY, []);
+        const records = Array.isArray(all) ? all : [];
+        const q = (reqSearchInput?.value || "").trim().toLowerCase();
+
+        document.getElementById("stat-total").textContent = String(records.length);
+        document.getElementById("stat-received").textContent = String(
+          records.filter((r) => /รับเรื่อง|รอตรวจ|มอบหมาย/.test(String(r.status || ""))).length
+        );
+        document.getElementById("stat-progress").textContent = String(
+          records.filter((r) => /กำลัง|ดำเนินการ/.test(String(r.status || ""))).length
+        );
+        document.getElementById("stat-done").textContent = String(
+          records.filter((r) => /เสร็จ|ปิดงาน/.test(String(r.status || ""))).length
+        );
+
+        const filtered = q
+          ? records.filter((r) =>
+              [r.trackingCode, r.id, r.fullname, r.phone, r.service, r.location]
+                .join(" ")
+                .toLowerCase()
+                .includes(q)
+            )
+          : records;
+
+        if (!filtered.length) {
+          requestsTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--color-text-muted);padding:1.5rem;">ไม่พบรายการคำร้อง</td></tr>`;
+          return;
+        }
+
+        requestsTbody.innerHTML = filtered
+          .map((r) => {
+            const code = r.trackingCode || r.id || "";
+            const mapsUrl = r.pin?.googleMapsUrl || r.googleMapsUrl || "";
+            const currentStatus = r.status || STATUS_OPTIONS[0];
+            const optionsHtml = STATUS_OPTIONS.map(
+              (st) => `<option value="${escapeHtml(st)}" ${st === currentStatus ? "selected" : ""}>${escapeHtml(st)}</option>`
+            ).join("");
+
+            return `
+              <tr>
+                <td>
+                  <strong>${escapeHtml(code)}</strong>
+                  <div style="font-size:0.78rem;"><a href="track.html?track=${encodeURIComponent(code)}" target="_blank">ดูหน้าผู้ใช้ไฟ</a></div>
+                </td>
+                <td>${escapeHtml(r.createdAt || "-")}</td>
+                <td>
+                  ${escapeHtml(r.fullname || "-")}<br />
+                  <span style="color:var(--color-text-muted);">${escapeHtml(r.phone || "-")}</span>
+                </td>
+                <td>
+                  <strong>${escapeHtml(r.service || "-")}</strong><br />
+                  <span style="color:var(--color-text-muted);font-size:0.8rem;">${escapeHtml(r.location || "-")}</span>
+                  ${mapsUrl ? `<br /><a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem;">เปิด Google Maps</a>` : ""}
+                </td>
+                <td>
+                  <select data-status-code="${escapeHtml(code)}" style="padding:0.35rem 0.5rem;border:1px solid var(--color-border-strong);border-radius:6px;max-width:190px;">
+                    ${optionsHtml}
+                  </select>
+                </td>
+                <td>
+                  ${session.role === "admin"
+                    ? `<button type="button" class="btn-outline" data-delete-code="${escapeHtml(code)}" style="padding:0.3rem 0.6rem;font-size:0.78rem;">ลบ</button>`
+                    : `<span style="color:var(--color-text-muted);font-size:0.78rem;">Admin เท่านั้น</span>`}
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        requestsTbody.querySelectorAll("[data-status-code]").forEach((sel) => {
+          sel.addEventListener("change", async () => {
+            const code = sel.getAttribute("data-status-code");
+            const newStatus = sel.value;
+
+            try {
+              await apiPost("update_status", { trackingCode: code, status: newStatus });
+              await syncRemoteDashboard();
+              return;
+            } catch {
+              // fallback local
+            }
+
+            const list = readJson(REQUESTS_KEY, []);
+            const idx = list.findIndex((item) => (item.trackingCode || item.id) === code);
+            if (idx >= 0) {
+              list[idx].status = newStatus;
+              writeJson(REQUESTS_KEY, list);
+              remoteRequestsCache = list;
+              addLocalAudit(session.username, `เปลี่ยนสถานะคำร้อง ${code} เป็น "${newStatus}" [ออฟไลน์]`);
+              renderDashboard();
+            }
+          });
+        });
+
+        requestsTbody.querySelectorAll("[data-delete-code]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const current = getSession();
+            if (!current || current.role !== "admin") return;
+            const code = btn.getAttribute("data-delete-code");
+            if (!confirm(`ยืนยันลบคำร้องรหัส ${code} หรือไม่?`)) return;
+
+            try {
+              await apiPost("delete_request", { trackingCode: code });
+              await syncRemoteDashboard();
+              return;
+            } catch {
+              // fallback local
+            }
+
+            const list = readJson(REQUESTS_KEY, []).filter(
+              (item) => (item.trackingCode || item.id) !== code
+            );
+            writeJson(REQUESTS_KEY, list);
+            remoteRequestsCache = list;
+            addLocalAudit(current.username, `ลบคำร้อง ${code} [ออฟไลน์]`);
+            renderDashboard();
+          });
+        });
+      }
+
+      function renderUsersTable() {
+        const session = getSession();
+        if (!session || session.role !== "admin" || !adminUsersSection || !usersTbody) {
+          if (adminUsersSection) adminUsersSection.hidden = true;
+          return;
+        }
+        adminUsersSection.hidden = false;
+
+        const users = remoteUsersCache ?? readJson(USERS_KEY, []);
+        usersTbody.innerHTML = users
+          .map((u) => {
+            const isPrimaryAdmin = u.username === "admin";
+            const isSelf = u.username === session.username;
+            const badgeClass =
+              u.status === "approved"
+                ? "role-badge is-ok"
+                : u.status === "pending"
+                ? "role-badge is-pending"
+                : "role-badge";
+            const statusText =
+              u.status === "approved" ? "อนุมัติแล้ว" : u.status === "pending" ? "รออนุมัติ" : "ระงับ";
+
+            const roleControl = isPrimaryAdmin
+              ? `<span class="role-badge is-admin">admin (หลัก)</span>`
+              : `
+                <select class="role-select" data-role-username="${escapeHtml(u.username)}" aria-label="สิทธิ์ของ ${escapeHtml(u.username)}">
+                  <option value="officer" ${u.role === "officer" ? "selected" : ""}>officer</option>
+                  <option value="admin" ${u.role === "admin" ? "selected" : ""}>admin</option>
+                </select>
+              `;
+
+            const actions = isPrimaryAdmin
+              ? `<span style="color:var(--color-text-muted);font-size:0.78rem;">บัญชีหลัก</span>`
+              : `
+                <button type="button" class="btn-primary" data-user-action="approve" data-username="${escapeHtml(u.username)}">อนุมัติ</button>
+                <button type="button" class="btn-outline" data-user-action="suspend" data-username="${escapeHtml(u.username)}">ระงับ</button>
+                ${!isSelf ? `<button type="button" class="btn-danger-user" data-user-action="delete" data-username="${escapeHtml(u.username)}">ลบยูส</button>` : ""}
+              `;
+
+            return `
+              <tr>
+                <td><strong>${escapeHtml(u.username)}</strong></td>
+                <td>${escapeHtml(u.fullname)}</td>
+                <td>${escapeHtml(u.dept)}</td>
+                <td>${roleControl}</td>
+                <td><span class="${badgeClass}">${statusText}</span></td>
+                <td><div class="user-actions">${actions}</div></td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        usersTbody.querySelectorAll("[data-role-username]").forEach((sel) => {
+          sel.addEventListener("change", async () => {
+            const current = getSession();
+            if (!current || current.role !== "admin") return;
+            const targetUsername = sel.getAttribute("data-role-username");
+            if (targetUsername === "admin") return;
+            const nextRole = sel.value === "admin" ? "admin" : "officer";
+
+            try {
+              await apiPost("update_user_role", { username: targetUsername, role: nextRole });
+              await syncRemoteDashboard();
+              return;
+            } catch {
+              // fallback local
+            }
+
+            const list = readJson(USERS_KEY, []);
+            const idx = list.findIndex((u) => u.username === targetUsername);
+            if (idx < 0) return;
+            list[idx].role = nextRole;
+            writeJson(USERS_KEY, list);
+            remoteUsersCache = list;
+            addLocalAudit(current.username, `เปลี่ยนสิทธิ์บัญชี ${targetUsername} เป็น ${nextRole} [ออฟไลน์]`);
+            renderDashboard();
+          });
+        });
+
+        usersTbody.querySelectorAll("[data-user-action]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const current = getSession();
+            if (!current || current.role !== "admin") return;
+            const action = btn.getAttribute("data-user-action");
+            const username = btn.getAttribute("data-username");
+            if (!username || username === "admin") return;
+
+            const list = readJson(USERS_KEY, []);
+            const idx = list.findIndex((u) => u.username === username);
+            const target = remoteUsersCache?.find((u) => u.username === username) || list[idx];
+
+            if (action === "delete") {
+              if (username === current.username) return;
+              if (
+                !confirm(
+                  `ยืนยันลบยูสเซอร์ ${username} (${target?.fullname || ""}) ออกจากระบบหรือไม่?\nหลังลบแล้วพนักงานสามารถสมัครใหม่ได้`
+                )
+              ) {
+                return;
+              }
+              try {
+                await apiPost("delete_user", { username });
+                await syncRemoteDashboard();
+                return;
+              } catch {
+                // fallback local
+              }
+              if (idx >= 0) {
+                list.splice(idx, 1);
+                writeJson(USERS_KEY, list);
+                remoteUsersCache = list;
+                addLocalAudit(current.username, `ลบยูสเซอร์เจ้าหน้าที่ ${username} [ออฟไลน์]`);
+                renderDashboard();
+              }
+              return;
+            }
+
+            const nextStatus = action === "approve" ? "approved" : "suspended";
+            try {
+              await apiPost("update_user_status", { username, status: nextStatus });
+              await syncRemoteDashboard();
+              return;
+            } catch {
+              // fallback local
+            }
+
+            if (idx >= 0) {
+              list[idx].status = nextStatus;
+              writeJson(USERS_KEY, list);
+              remoteUsersCache = list;
+              addLocalAudit(current.username, `${action === "approve" ? "อนุมัติ" : "ระงับ"}บัญชีเจ้าหน้าที่ ${username} [ออฟไลน์]`);
+              renderDashboard();
+            }
+          });
+        });
+      }
+
+      function renderAuditLogs() {
+        if (!auditLogList) return;
+        const logs = remoteAuditCache ?? readJson(AUDIT_KEY, []);
+        if (!Array.isArray(logs) || !logs.length) {
+          auditLogList.innerHTML = `<div style="color:var(--color-text-muted);">ยังไม่มีประวัติการทำงาน</div>`;
+          return;
+        }
+        auditLogList.innerHTML = logs
+          .map(
+            (l) =>
+              `<div><strong>[${escapeHtml(l.at)}]</strong> <code>${escapeHtml(l.actor)}</code> — ${escapeHtml(l.action)}</div>`
+          )
+          .join("");
+      }
+
+      function renderDashboard() {
+        const session = getSession();
+        if (!session) {
+          renderApp();
+          return;
+        }
+        if (currentUserName) currentUserName.textContent = `${session.fullname} (${session.username})`;
+        if (currentUserRole) {
+          currentUserRole.textContent = session.role === "admin" ? "ADMIN" : "OFFICER";
+          currentUserRole.className = session.role === "admin" ? "role-badge is-admin" : "role-badge";
+        }
+        renderRequestsTable();
+        renderUsersTable();
+        renderAuditLogs();
+      }
+
+      async function renderApp() {
+        const session = getSession();
+        if (authView) authView.hidden = Boolean(session);
+        if (dashView) dashView.hidden = !session;
+        if (session) {
+          renderDashboard();
+          await syncRemoteDashboard();
+        }
+      }
+
+      ensureDefaultAdmin().then(renderApp);
+    })();
+  </script>
+</body>
+</html>

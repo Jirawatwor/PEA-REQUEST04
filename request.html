@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ยื่นคำร้องออนไลน์ (ปบ.12) – PEA REQUEST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .req-page-wrap {
+      padding-block: 2rem 3.5rem;
+    }
+
+    .req-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .req-sheet {
+      max-width: 860px;
+      margin-inline: auto;
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border-strong);
+      border-top: 5px solid var(--pea-gold);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 2.5rem);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .req-doc-head {
+      text-align: center;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .req-doc-logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      margin: 0 auto 0.65rem;
+      display: block;
+    }
+
+    .req-doc-org {
+      margin: 0;
+      font-size: var(--text-lg);
+      font-weight: 700;
+      color: var(--pea-purple-deep);
+    }
+
+    .req-doc-title {
+      margin: 0.25rem 0 0;
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--pea-purple);
+    }
+
+    .req-meta-right {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      max-width: 420px;
+      margin-left: auto;
+      margin-bottom: 1.25rem;
+    }
+
+    .req-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem 1rem;
+    }
+
+    .req-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem 1rem;
+    }
+
+    .req-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem 1rem;
+    }
+
+    .req-static-line {
+      padding: 0.65rem 0.85rem;
+      font-size: var(--text-sm);
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+    }
+
+    .req-subject-combo {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .req-subject-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 0.6rem;
+    }
+
+    .req-subject-row select,
+    .req-subject-row input {
+      width: 100%;
+    }
+
+    .req-section-box {
+      padding: 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background-color: var(--color-bg);
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .req-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .req-section-title {
+      margin: 0;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--pea-purple-deep);
+    }
+
+    .req-upload-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .req-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .req-photo-card {
+      position: relative;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-white);
+      overflow: hidden;
+    }
+
+    .req-photo-card img {
+      width: 100%;
+      height: 128px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .req-photo-meta {
+      padding: 0.45rem 0.55rem;
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+
+    .req-photo-remove {
+      border: 0;
+      background: #F3EBF6;
+      color: var(--pea-purple-deep);
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .req-map-canvas {
+      height: 310px;
+      width: 100%;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border-strong);
+      background-color: #EFEAF2;
+    }
+
+    .req-pin-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: var(--text-sm);
+    }
+
+    .req-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.9rem 1rem;
+      font-size: var(--text-sm);
+      color: var(--color-text);
+      background-color: var(--pea-gold-soft);
+      border: 1px solid rgba(181, 134, 31, 0.4);
+      border-radius: var(--radius-sm);
+    }
+
+    .req-consent input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.2rem;
+      accent-color: var(--pea-purple);
+      flex-shrink: 0;
+    }
+
+    .req-sign-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px dashed var(--color-border-strong);
+      font-size: var(--text-sm);
+    }
+
+    .req-sign-box {
+      text-align: center;
+      color: var(--color-text-muted);
+    }
+
+    .req-sign-line {
+      border-bottom: 1px dotted var(--color-text-muted);
+      height: 36px;
+      margin: 0.5rem 1rem 0.35rem;
+    }
+
+    .req-officer-note {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 2px solid var(--pea-purple);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      font-size: var(--text-sm);
+      color: var(--color-text);
+    }
+
+    .req-form-code {
+      font-weight: 700;
+      color: var(--pea-purple-deep);
+    }
+
+    .req-track-code-badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      background: #F3EBF6;
+      color: var(--pea-purple-deep);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1.05em;
+    }
+
+    .req-sync-note {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.85em;
+      color: #166534;
+    }
+
+    .req-sync-note--warn {
+      color: #9A3412;
+    }
+
+    @media (max-width: 768px) {
+      .req-meta-right,
+      .req-grid-2,
+      .req-grid-3,
+      .req-grid-4,
+      .req-subject-row,
+      .req-sign-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .req-meta-right {
+        max-width: 100%;
+      }
+    }
+
+    @media print {
+      .main-header,
+      .req-toolbar,
+      .req-upload-actions,
+      .req-photo-remove,
+      .req-gmaps-parse-row,
+      .req-subject-select-col,
+      .req-result-actions,
+      .main-footer {
+        display: none !important;
+      }
+
+      body {
+        background-color: #FFFFFF;
+      }
+
+      .req-page-wrap {
+        padding: 0;
+      }
+
+      .req-sheet {
+        max-width: 100%;
+        border: 0;
+        box-shadow: none;
+        padding: 12mm 14mm;
+      }
+
+      .pea-field input,
+      .pea-field select,
+      .pea-field textarea {
+        border: 0;
+        border-bottom: 1px dotted #5E5566;
+        border-radius: 0;
+        padding-inline: 0.25rem;
+        background: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="main-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html">
+        <img
+          class="brand-icon"
+          src="assets/img/pea-logo.png"
+          alt="ตราสัญลักษณ์การไฟฟ้าส่วนภูมิภาค"
+          onerror="this.style.display='none'"
+        />
+        <span class="brand-info">
+          <span class="brand-name">PEA REQUEST</span>
+          <span class="brand-subtitle">ระบบรับคำร้องออนไลน์ การไฟฟ้าส่วนภูมิภาค</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list" style="display: contents;">
+          <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+          <li class="nav-item"><a class="nav-link active" href="request.html">ยื่นคำร้อง (ปบ.12)</a></li>
+          <li class="nav-item"><a class="nav-link" href="track.html">ติดตามคำร้อง</a></li>
+          <li class="nav-item"><a class="nav-link" href="staff.html">เจ้าหน้าที่</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container req-page-wrap">
+    <div class="req-toolbar">
+      <a href="index.html" class="btn-secondary">กลับหน้าแรก</a>
+      <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+        <a href="track.html" class="btn-secondary">ติดตามคำร้อง</a>
+        <button type="button" class="btn-outline" onclick="window.print()">พิมพ์แบบฟอร์ม ปบ.12</button>
+      </div>
+    </div>
+
+    <div class="req-sheet">
+      <div class="req-doc-head">
+        <img
+          id="doc-logo"
+          class="req-doc-logo"
+          src="assets/img/pea-logo.png"
+          alt="ตราสัญลักษณ์การไฟฟ้าส่วนภูมิภาค"
+          onerror="this.outerHTML='<svg id=&quot;doc-logo&quot; class=&quot;req-doc-logo&quot; viewBox=&quot;0 0 64 64&quot; aria-hidden=&quot;true&quot;><circle cx=&quot;32&quot; cy=&quot;32&quot; r=&quot;30&quot; fill=&quot;#6E168A&quot; stroke=&quot;#B5861F&quot; stroke-width=&quot;3&quot;/><text x=&quot;32&quot; y=&quot;39&quot; text-anchor=&quot;middle&quot; fill=&quot;#FFFFFF&quot; font-size=&quot;18&quot; font-weight=&quot;700&quot;>PEA</text></svg>'"
+        />
+        <p class="req-doc-org">การไฟฟ้าส่วนภูมิภาค</p>
+        <h1 class="req-doc-title">หนังสือรับคำร้องข้อขัดข้อง</h1>
+      </div>
+
+      <form id="pb12-form" class="pea-form">
+        <div class="req-meta-right">
+          <label class="pea-field">
+            <span>เขียนที่</span>
+            <input type="text" name="branch" id="field-branch" value="การไฟฟ้าส่วนภูมิภาคสาขาหาดใหญ่" required />
+          </label>
+          <label class="pea-field">
+            <span>วันที่ยื่นคำร้อง</span>
+            <input type="date" name="requestDate" id="field-date" required />
+          </label>
+        </div>
+
+        <div class="req-subject-combo">
+          <div class="req-subject-row">
+            <label class="pea-field req-subject-select-col" style="margin: 0;">
+              <span>เรื่อง (เลือกจากรายการแผนกปฏิบัติการและบำรุงรักษา)</span>
+              <select id="field-subject-select">
+                <option value="">-- เลือกหัวข้อคำร้อง --</option>
+                <optgroup label="งานแก้กระแสไฟฟ้าขัดข้อง / ระบบจำหน่าย">
+                  <option value="แจ้งไฟฟ้าดับ / กระแสไฟฟ้าขัดข้อง">แจ้งไฟฟ้าดับ / กระแสไฟฟ้าขัดข้อง</option>
+                  <option value="ไฟตก / ไฟกระพริบ / แรงดันไฟฟ้าไม่สม่ำเสมอ">ไฟตก / ไฟกระพริบ / แรงดันไฟฟ้าไม่สม่ำเสมอ</option>
+                  <option value="สายไฟฟ้าขาด / สายหย่อน / ต้นไม้พาดสาย">สายไฟฟ้าขาด / สายหย่อน / ต้นไม้พาดสาย</option>
+                  <option value="เสาไฟฟ้าเอียง / ชำรุด / ถูกรถชน">เสาไฟฟ้าเอียง / ชำรุด / ถูกรถชน</option>
+                  <option value="หม้อแปลงไฟฟ้าระเบิด / มีเสียงดังผิดปกติ / น้ำมันรั่ว">หม้อแปลงไฟฟ้าระเบิด / มีเสียงดังผิดปกติ / น้ำมันรั่ว</option>
+                  <option value="ไฟฟ้าช็อต / มีประกายไฟ / กลิ่นไหม้จากอุปกรณ์ไฟฟ้า">ไฟฟ้าช็อต / มีประกายไฟ / กลิ่นไหม้จากอุปกรณ์ไฟฟ้า</option>
+                </optgroup>
+                <optgroup label="งานมิเตอร์และอุปกรณ์วัด">
+                  <option value="ขอตรวจสอบมิเตอร์ไฟฟ้า (ชำรุด / หมุนผิดปกติ / หน้าจอดับ)">ขอตรวจสอบมิเตอร์ไฟฟ้า (ชำรุด / หมุนผิดปกติ / หน้าจอดับ)</option>
+                  <option value="แจ้งฟิวส์แรงต่ำขาด / คัตเอาต์ชำรุด / สายเข้ามิเตอร์ชำรุด">แจ้งฟิวส์แรงต่ำขาด / คัตเอาต์ชำรุด / สายเข้ามิเตอร์ชำรุด</option>
+                </optgroup>
+                <optgroup label="งานบำรุงรักษาและบริการทางเทคนิค">
+                  <option value="ขอตัดต้นไม้ใกล้แนวสายไฟฟ้า">ขอตัดต้นไม้ใกล้แนวสายไฟฟ้า</option>
+                  <option value="ขอตรวจสอบระบบไฟฟ้าและบำรุงรักษา">ขอตรวจสอบระบบไฟฟ้าและบำรุงรักษา</option>
+                  <option value="ขอรื้อถอน / ย้ายแนวเสาไฟฟ้าหรือสายไฟฟ้า">ขอรื้อถอน / ย้ายแนวเสาไฟฟ้าหรือสายไฟฟ้า</option>
+                </optgroup>
+                <option value="__CUSTOM__">อื่นๆ (พิมพ์ระบุเอง)</option>
+              </select>
+            </label>
+
+            <label class="pea-field" style="margin: 0;">
+              <span>รายละเอียดเรื่อง / กรอกเองได้</span>
+              <input
+                type="text"
+                name="subject"
+                id="field-subject"
+                placeholder="เลือกจากดรอปดาวน์ หรือพิมพ์หัวข้อเรื่องเอง"
+                required
+              />
+            </label>
+          </div>
+        </div>
+
+        <div class="req-static-line">
+          <strong>เรียน</strong> ผู้จัดการ การไฟฟ้าส่วนภูมิภาคสาขาหาดใหญ่
+        </div>
+
+        <div class="req-grid-2">
+          <label class="pea-field">
+            <span>ด้วยข้าพเจ้า (ชื่อ-นามสกุล)</span>
+            <input type="text" name="fullname" required placeholder="ระบุคำนำหน้า ชื่อ และนามสกุล" />
+          </label>
+          <label class="pea-field">
+            <span>เบอร์โทรศัพท์ติดต่อกลับ</span>
+            <input type="tel" name="phone" required placeholder="เช่น 08X-XXX-XXXX" />
+          </label>
+        </div>
+
+        <div class="req-grid-4">
+          <label class="pea-field">
+            <span>อยู่บ้านเลขที่</span>
+            <input type="text" name="houseNo" required placeholder="เลขที่" />
+          </label>
+          <label class="pea-field">
+            <span>หมู่ที่</span>
+            <input type="text" name="moo" placeholder="-" />
+          </label>
+          <label class="pea-field">
+            <span>ถนน</span>
+            <input type="text" name="road" placeholder="-" />
+          </label>
+          <label class="pea-field">
+            <span>ซอย</span>
+            <input type="text" name="soi" placeholder="-" />
+          </label>
+        </div>
+
+        <div class="req-grid-3">
+          <label class="pea-field">
+            <span>ตำบล</span>
+            <input type="text" name="subdistrict" required placeholder="ตำบล" />
+          </label>
+          <label class="pea-field">
+            <span>อำเภอ</span>
+            <input type="text" name="district" value="หาดใหญ่" required />
+          </label>
+          <label class="pea-field">
+            <span>จังหวัด</span>
+            <input type="text" name="province" value="สงขลา" required />
+          </label>
+        </div>
+
+        <div class="req-grid-2">
+          <label class="pea-field">
+            <span>บัตรประชาชนหมายเลข</span>
+            <input type="text" name="citizenId" inputmode="numeric" maxlength="13" placeholder="เลข 13 หลัก (ถ้ามี)" />
+          </label>
+          <label class="pea-field">
+            <span>หมายเลขผู้ใช้ไฟ (CA)</span>
+            <input type="text" name="caNumber" inputmode="numeric" placeholder="ระบุหมายเลขผู้ใช้ไฟ (ถ้ามี)" />
+          </label>
+        </div>
+
+        <label class="pea-field">
+          <span>มีความประสงค์ขอให้ การไฟฟ้าส่วนภูมิภาคสาขาหาดใหญ่ ดำเนินการโดยมีรายละเอียดดังนี้</span>
+          <textarea
+            name="details"
+            rows="4"
+            required
+            placeholder="ระบุรายละเอียดข้อขัดข้อง อาการที่พบ จุดสังเกต หรือความประสงค์ที่ต้องการให้ดำเนินการ"
+          ></textarea>
+        </label>
+
+        <section class="req-section-box" aria-label="แนบรูปภาพประกอบคำร้อง">
+          <div class="req-section-head">
+            <h2 class="req-section-title">แนบรูปภาพประกอบคำร้อง (สูงสุด 5 รูป)</h2>
+            <div class="req-upload-actions">
+              <label class="btn-secondary" style="cursor: pointer; margin: 0;">
+                เลือกรูปภาพ
+                <input id="photo-file-input" type="file" accept="image/*" multiple hidden />
+              </label>
+              <label class="btn-outline" style="cursor: pointer; margin: 0;">
+                ถ่ายรูปหน้างาน
+                <input id="photo-camera-input" type="file" accept="image/*" capture="environment" hidden />
+              </label>
+            </div>
+          </div>
+          <div id="photo-preview-list" class="req-photo-grid"></div>
+        </section>
+
+        <section class="req-section-box" aria-label="ปักหมุดพื้นที่สำหรับเจ้าหน้าที่">
+          <div class="req-section-head">
+            <h2 class="req-section-title">ตำแหน่งจุดติดตั้ง / จุดขัดข้อง (Google Maps สำหรับเจ้าหน้าที่)</h2>
+            <div class="req-upload-actions">
+              <button type="button" id="btn-gps-locate" class="btn-secondary">ใช้ตำแหน่งปัจจุบัน (GPS)</button>
+              <a
+                id="gmaps-link"
+                href="https://www.google.com/maps?q=7.008600,100.474700"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline"
+              >
+                เปิดใน Google Maps
+              </a>
+            </div>
+          </div>
+
+          <iframe
+            id="gmaps-embed"
+            class="req-map-canvas"
+            title="แผนที่ Google Maps จุดติดตั้งหรือจุดขัดข้อง"
+            src="https://www.google.com/maps?q=7.008600,100.474700&z=16&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            style="border: 0;"
+          ></iframe>
+
+          <div class="req-grid-2">
+            <label class="pea-field req-gmaps-parse-row" style="grid-column: 1 / -1;">
+              <span>ลิงก์หรือที่อยู่จาก Google Maps (วางแล้วดึงพิกัดอัตโนมัติ)</span>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <input
+                  type="text"
+                  id="field-gmaps-url"
+                  name="gmapsUrl"
+                  placeholder="วางลิงก์ Google Maps เช่น https://www.google.com/maps/@7.0086,100.4747,16z หรือชื่อสถานที่"
+                  style="flex: 1 1 260px;"
+                />
+                <button type="button" id="btn-parse-gmaps" class="btn-secondary">ดึงพิกัดจากลิงก์</button>
+              </div>
+            </label>
+
+            <label class="pea-field">
+              <span>ละติจูด (Latitude)</span>
+              <input type="number" step="any" id="field-lat" name="lat" value="7.0086" required />
+            </label>
+            <label class="pea-field">
+              <span>ลองจิจูด (Longitude)</span>
+              <input type="number" step="any" id="field-lng" name="lng" value="100.4747" required />
+            </label>
+          </div>
+
+          <div class="req-pin-bar">
+            <span id="pin-status-text" style="color: var(--color-text-muted);">
+              พิกัดปัจจุบัน: 7.008600, 100.474700
+            </span>
+            <label class="pea-field" style="flex: 1 1 260px; margin: 0;">
+              <input type="text" name="landmark" placeholder="จุดสังเกต / ที่อยู่จาก Google Maps เช่น หน้าเสาไฟฟ้าแรงสูงเบอร์..." />
+            </label>
+          </div>
+        </section>
+
+        <label class="req-consent">
+          <input type="checkbox" name="acceptTerms" required />
+          <span>
+            ทั้งนี้ หากมีค่าใช้จ่ายที่เกิดขึ้นในการดำเนินการ ข้าพเจ้าฯ ยินดีปฏิบัติตามระเบียบของ การไฟฟ้าส่วนภูมิภาคสาขาหาดใหญ่ ทุกประการ
+          </span>
+        </label>
+
+        <div class="req-form-actions">
+          <button type="reset" class="btn-secondary">ล้างข้อมูล</button>
+          <button type="submit" id="btn-submit-pb12" class="btn-primary">ส่งคำร้อง (ปบ.12)</button>
+        </div>
+
+        <div id="pb12-result" class="pea-result" aria-live="polite"></div>
+
+        <div class="req-sign-grid">
+          <div class="req-sign-box">
+            <div>ขอแสดงความนับถือ</div>
+            <div class="req-sign-line"></div>
+            <div>( <span id="sign-name-preview">..................................................</span> )</div>
+            <div>ผู้ยื่นคำร้อง</div>
+          </div>
+          <div class="req-sign-box">
+            <div>&nbsp;</div>
+            <div class="req-sign-line"></div>
+            <div>( .................................................. )</div>
+            <div>พนักงานผู้รับคำร้อง</div>
+          </div>
+        </div>
+
+        <div class="req-officer-note">
+          <div>
+            <strong>เรียน หผ.ปบ.</strong><br />
+            เพื่อดำเนินการต่อไป
+          </div>
+          <div class="req-form-code">ปบ.12</div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="main-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>การไฟฟ้าส่วนภูมิภาค (Provincial Electricity Authority)</span>
+        <span>แบบฟอร์ม ปบ.12 ออนไลน์</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const API_URL = "https://script.google.com/macros/s/AKfycbyExrQY-weJmAJ-HJ6-bUybTrsX0R6TFnAS_sDgbpHcGOUiKaR6JCLjsIFbOVaG5igv/exec";
+      const STORAGE_KEY = "pea_request_records_v1";
+      const MAX_PHOTOS = 5;
+      const DEFAULT_PIN = { lat: 7.0086, lng: 100.4747 };
+      const TRACK_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+      const form = document.getElementById("pb12-form");
+      const submitBtn = document.getElementById("btn-submit-pb12");
+      const dateInput = document.getElementById("field-date");
+      const subjectSelect = document.getElementById("field-subject-select");
+      const subjectInput = document.getElementById("field-subject");
+      const fullnameInput = form?.querySelector('input[name="fullname"]');
+      const signPreview = document.getElementById("sign-name-preview");
+      const resultBox = document.getElementById("pb12-result");
+
+      const fileInput = document.getElementById("photo-file-input");
+      const cameraInput = document.getElementById("photo-camera-input");
+      const photoList = document.getElementById("photo-preview-list");
+
+      const gmapsEmbed = document.getElementById("gmaps-embed");
+      const gmapsUrlInput = document.getElementById("field-gmaps-url");
+      const parseGmapsBtn = document.getElementById("btn-parse-gmaps");
+      const latInput = document.getElementById("field-lat");
+      const lngInput = document.getElementById("field-lng");
+      const gpsBtn = document.getElementById("btn-gps-locate");
+      const gmapsLink = document.getElementById("gmaps-link");
+      const pinStatus = document.getElementById("pin-status-text");
+      const landmarkInput = form?.querySelector('input[name="landmark"]');
+
+      let photos = [];
+
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().slice(0, 10);
+      }
+
+      function normalizePhone(raw) {
+        let digits = String(raw || "").replace(/\D+/g, "");
+        if (digits.startsWith("66") && digits.length === 11) {
+          digits = "0" + digits.slice(2);
+        }
+        return digits;
+      }
+
+      function syncSubjectFromSelect() {
+        if (!subjectSelect || !subjectInput) return;
+        const val = subjectSelect.value;
+        if (val === "") {
+          subjectInput.focus();
+          return;
+        }
+        if (val === "__CUSTOM__") {
+          subjectInput.value = "";
+          subjectInput.focus();
+          return;
+        }
+        subjectInput.value = val;
+      }
+
+      subjectSelect?.addEventListener("change", syncSubjectFromSelect);
+
+      const params = new URLSearchParams(window.location.search);
+      const preset = params.get("subject") || params.get("service");
+      if (preset && subjectInput) {
+        subjectInput.value = preset;
+        if (subjectSelect) {
+          const matched = Array.from(subjectSelect.options).some((opt) => opt.value === preset);
+          subjectSelect.value = matched ? preset : "__CUSTOM__";
+        }
+      }
+
+      if (fullnameInput && signPreview) {
+        fullnameInput.addEventListener("input", () => {
+          signPreview.textContent =
+            fullnameInput.value.trim() || "..................................................";
+        });
+      }
+
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxSide = 1280;
+              let { width, height } = img;
+              if (width > maxSide || height > maxSide) {
+                if (width >= height) {
+                  height = Math.round((height * maxSide) / width);
+                  width = maxSide;
+                } else {
+                  width = Math.round((width * maxSide) / height);
+                  height = maxSide;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              ctx?.drawImage(img, 0, 0, width, height);
+              resolve({
+                name: file.name || "photo.jpg",
+                dataUrl: canvas.toDataURL("image/jpeg", 0.78)
+              });
+            };
+            img.onerror = reject;
+            img.src = String(reader.result || "");
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function renderPhotos() {
+        if (!photoList) return;
+        photoList.innerHTML = "";
+        photos.forEach((item, index) => {
+          const card = document.createElement("div");
+          card.className = "req-photo-card";
+          card.innerHTML = `
+            <img src="${item.dataUrl}" alt="${item.name}" />
+            <div class="req-photo-meta">
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.name}</span>
+              <button type="button" class="req-photo-remove" data-index="${index}">ลบ</button>
+            </div>
+          `;
+          photoList.appendChild(card);
+        });
+      }
+
+      async function handleFiles(fileList) {
+        if (!fileList || !fileList.length) return;
+        const available = MAX_PHOTOS - photos.length;
+        if (available <= 0) {
+          alert(`แนบรูปภาพได้สูงสุด ${MAX_PHOTOS} รูปต่อคำร้อง`);
+          return;
+        }
+        const selected = Array.from(fileList).slice(0, available);
+        for (const file of selected) {
+          if (!file.type.startsWith("image/")) continue;
+          try {
+            const compressed = await compressImageFile(file);
+            photos.push(compressed);
+          } catch {
+            // skip unreadable image
+          }
+        }
+        renderPhotos();
+      }
+
+      fileInput?.addEventListener("change", (e) => {
+        handleFiles(e.target.files);
+        e.target.value = "";
+      });
+
+      cameraInput?.addEventListener("change", (e) => {
+        handleFiles(e.target.files);
+        e.target.value = "";
+      });
+
+      photoList?.addEventListener("click", (e) => {
+        const target = e.target;
+        if (!(target instanceof HTMLElement)) return;
+        const idx = target.dataset.index;
+        if (idx === undefined) return;
+        photos.splice(Number(idx), 1);
+        renderPhotos();
+      });
+
+      function parseGoogleMapsInput(raw) {
+        const text = String(raw || "").trim();
+        if (!text) return null;
+
+        let m = text.match(/@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/);
+        if (m) return { lat: Number(m[1]), lng: Number(m[2]), label: "" };
+
+        m = text.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
+        if (m) return { lat: Number(m[1]), lng: Number(m[2]), label: "" };
+
+        m = text.match(/[?&](?:q|query|ll)=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/);
+        if (m) return { lat: Number(m[1]), lng: Number(m[2]), label: "" };
+
+        m = text.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+        if (m) return { lat: Number(m[1]), lng: Number(m[2]), label: "" };
+
+        const placeMatch = text.match(/\/place\/([^/]+)/);
+        const label = placeMatch ? decodeURIComponent(placeMatch[1]).replace(/\+/g, " ") : text;
+        return { lat: null, lng: null, label };
+      }
+
+      function syncPin(lat, lng, labelText = "") {
+        const safeLat = Number(lat);
+        const safeLng = Number(lng);
+        const hasCoords = !Number.isNaN(safeLat) && !Number.isNaN(safeLng);
+
+        if (hasCoords) {
+          if (latInput) latInput.value = safeLat.toFixed(6);
+          if (lngInput) lngInput.value = safeLng.toFixed(6);
+          const shareUrl = `https://www.google.com/maps?q=${safeLat.toFixed(6)},${safeLng.toFixed(6)}`;
+          if (gmapsLink) gmapsLink.href = shareUrl;
+          if (gmapsEmbed) {
+            gmapsEmbed.src = `https://www.google.com/maps?q=${safeLat.toFixed(6)},${safeLng.toFixed(6)}&z=16&output=embed`;
+          }
+          if (pinStatus) {
+            pinStatus.textContent = `พิกัดที่บันทึก: ${safeLat.toFixed(6)}, ${safeLng.toFixed(6)}`;
+          }
+        } else if (labelText && gmapsEmbed) {
+          const encoded = encodeURIComponent(labelText);
+          gmapsEmbed.src = `https://www.google.com/maps?q=${encoded}&z=16&output=embed`;
+          if (gmapsLink) gmapsLink.href = `https://www.google.com/maps/search/?api=1&query=${encoded}`;
+          if (pinStatus) pinStatus.textContent = `ค้นหาจาก Google Maps: ${labelText}`;
+        }
+
+        if (labelText && landmarkInput && !landmarkInput.value.trim()) {
+          landmarkInput.value = labelText;
+        }
+      }
+
+      function applyGmapsInput() {
+        const raw = gmapsUrlInput?.value || "";
+        const parsed = parseGoogleMapsInput(raw);
+        if (!parsed) return;
+
+        if (parsed.lat !== null && parsed.lng !== null) {
+          syncPin(parsed.lat, parsed.lng, parsed.label);
+        } else if (parsed.label) {
+          if (/goo\.gl|maps\.app/i.test(parsed.label) && pinStatus) {
+            pinStatus.textContent =
+              "ลิงก์ย่อเปิดอ่านพิกัดในเบราว์เซอร์ไม่ได้ กรุณากดเปิด Google Maps แล้วคัดลอกลิงก์เต็มหรือพิกัด";
+            return;
+          }
+          syncPin(NaN, NaN, parsed.label);
+        }
+      }
+
+      parseGmapsBtn?.addEventListener("click", applyGmapsInput);
+      gmapsUrlInput?.addEventListener("change", applyGmapsInput);
+      latInput?.addEventListener("change", () => syncPin(latInput.value, lngInput?.value));
+      lngInput?.addEventListener("change", () => syncPin(latInput.value, lngInput?.value));
+
+      gpsBtn?.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          alert("เบราว์เซอร์นี้ไม่รองรับการระบุตำแหน่ง GPS");
+          return;
+        }
+        if (pinStatus) pinStatus.textContent = "กำลังดึงตำแหน่ง GPS...";
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const { latitude, longitude } = pos.coords;
+            if (gmapsUrlInput) {
+              gmapsUrlInput.value = `https://www.google.com/maps?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`;
+            }
+            syncPin(latitude, longitude);
+          },
+          () => {
+            if (pinStatus) {
+              pinStatus.textContent = "ไม่สามารถดึง GPS ได้ กรุณากรอกพิกัดหรือวางลิงก์ Google Maps";
+            }
+          },
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+      });
+
+      function generateUniqueTrackingCode(existingRecords) {
+        const usedCodes = new Set();
+        for (const rec of existingRecords) {
+          if (!rec || typeof rec !== "object") continue;
+          const code = String(rec.trackingCode || rec.id || "").trim().toUpperCase();
+          if (code) usedCodes.add(code);
+        }
+
+        const randomValues = new Uint32Array(10);
+        for (let attempt = 0; attempt < 5000; attempt++) {
+          let code = "";
+          if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+            window.crypto.getRandomValues(randomValues);
+            for (let i = 0; i < 10; i++) {
+              code += TRACK_ALPHABET[randomValues[i] % TRACK_ALPHABET.length];
+            }
+          } else {
+            for (let i = 0; i < 10; i++) {
+              code += TRACK_ALPHABET[Math.floor(Math.random() * TRACK_ALPHABET.length)];
+            }
+          }
+          const hasLetter = /[A-Z]/.test(code);
+          const hasDigit = /\d/.test(code);
+          if (hasLetter && hasDigit && !usedCodes.has(code)) {
+            return code;
+          }
+        }
+        throw new Error("ไม่สามารถสร้างรหัสติดตาม 10 หลักที่ไม่ซ้ำได้");
+      }
+
+      async function saveToRemoteDb(entry) {
+        const payload = {
+          action: "create_request",
+          ...entry
+        };
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        return response.json();
+      }
+
+      form?.addEventListener("reset", () => {
+        photos = [];
+        renderPhotos();
+        setTimeout(() => {
+          if (dateInput) dateInput.value = new Date().toISOString().slice(0, 10);
+          if (subjectSelect) subjectSelect.value = "";
+          if (signPreview) signPreview.textContent = "..................................................";
+          if (gmapsUrlInput) gmapsUrlInput.value = "";
+          syncPin(DEFAULT_PIN.lat, DEFAULT_PIN.lng);
+        }, 0);
+      });
+
+      form?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!form || !resultBox) return;
+        const data = new FormData(form);
+
+        let records = [];
+        try {
+          records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          if (!Array.isArray(records)) records = [];
+        } catch {
+          records = [];
+        }
+
+        const localTrackingCode = generateUniqueTrackingCode(records);
+        const rawPhone = String(data.get("phone") || "").trim();
+        const phoneNormalized = normalizePhone(rawPhone);
+        const lat = Number(data.get("lat") || DEFAULT_PIN.lat);
+        const lng = Number(data.get("lng") || DEFAULT_PIN.lng);
+        const address = [
+          data.get("houseNo"),
+          data.get("moo") ? `หมู่ ${data.get("moo")}` : "",
+          data.get("road") ? `ถ.${data.get("road")}` : "",
+          data.get("soi") ? `ซ.${data.get("soi")}` : "",
+          data.get("subdistrict") ? `ต.${data.get("subdistrict")}` : "",
+          data.get("district") ? `อ.${data.get("district")}` : "",
+          data.get("province") ? `จ.${data.get("province")}` : ""
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        const entry = {
+          id: localTrackingCode,
+          trackingCode: localTrackingCode,
+          formCode: "ปบ.12",
+          branch: String(data.get("branch") || "การไฟฟ้าส่วนภูมิภาคสาขาหาดใหญ่").trim(),
+          department: "ปฏิบัติการและบำรุงรักษา",
+          service: String(data.get("subject") || "").trim(),
+          fullname: String(data.get("fullname") || "").trim(),
+          phone: rawPhone,
+          phoneNormalized,
+          citizenId: String(data.get("citizenId") || "").trim(),
+          caNumber: String(data.get("caNumber") || "").trim(),
+          location: address,
+          landmark: String(data.get("landmark") || "").trim(),
+          pin: {
+            lat,
+            lng,
+            googleMapsInput: String(data.get("gmapsUrl") || "").trim(),
+            googleMapsUrl: `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`
+          },
+          photosCount: photos.length,
+          photos,
+          details: String(data.get("details") || "").trim(),
+          status: "รับเรื่องแล้ว รอตรวจสอบ",
+          createdAt: String(data.get("requestDate") || new Date().toISOString().slice(0, 10))
+        };
+
+        const originalBtnText = submitBtn ? submitBtn.textContent : "";
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "กำลังส่งคำร้อง...";
+        }
+        resultBox.innerHTML = "กำลังบันทึกคำร้องไปยังฐานข้อมูลกลาง...";
+
+        let syncedRemote = false;
+        let finalCode = localTrackingCode;
+        let syncNoteHtml = "";
+
+        try {
+          const remoteRes = await saveToRemoteDb(entry);
+          if (remoteRes && (remoteRes.ok === true || remoteRes.success === true || remoteRes.trackingCode || remoteRes.id)) {
+            syncedRemote = true;
+            const serverCode = String(
+              remoteRes.trackingCode || remoteRes.data?.trackingCode || remoteRes.id || remoteRes.data?.id || ""
+            ).trim().toUpperCase();
+            if (serverCode) {
+              finalCode = serverCode;
+              entry.id = serverCode;
+              entry.trackingCode = serverCode;
+            }
+            syncNoteHtml = `<br><span class="req-sync-note">✓ บันทึกลงฐานข้อมูลกลาง (Google Sheets) เรียบร้อยแล้ว สามารถเช็กจากเครื่องอื่นได้ทันที</span>`;
+          } else {
+            const reason = remoteRes?.message || remoteRes?.error || "รูปแบบคำตอบไม่ถูกต้อง";
+            syncNoteHtml = `<br><span class="req-sync-note req-sync-note--warn">⚠ ระบบกลางตอบกลับไม่สมบูรณ์ (${reason}) จึงบันทึกสำเนาไว้ในเครื่องนี้ชั่วคราว</span>`;
+          }
+        } catch (err) {
+          const reason = err?.message || "เครือข่ายขัดข้อง";
+          syncNoteHtml = `<br><span class="req-sync-note req-sync-note--warn">⚠ ไม่สามารถเชื่อมต่อฐานข้อมูลกลางได้ชั่วคราว (${reason}) บันทึกสำเนาไว้ในเครื่องนี้แล้ว</span>`;
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText || "ส่งคำร้อง (ปบ.12)";
+          }
+        }
+
+        records.unshift(entry);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        } catch {
+          entry.photos = [];
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+          } catch {
+            // ignore
+          }
+        }
+
+        const trackUrl = `track.html?track=${encodeURIComponent(finalCode)}`;
+        resultBox.innerHTML =
+          `บันทึกคำร้อง (ปบ.12) เรียบร้อยแล้ว<br>` +
+          `รหัสติดตามคำร้อง 10 หลัก: <span class="req-track-code-badge">${finalCode}</span> ` +
+          `<span class="req-result-actions">` +
+          `<button type="button" class="btn-secondary" style="margin-left:0.5rem;padding:0.35rem 0.75rem;" onclick="navigator.clipboard?.writeText('${finalCode}')">คัดลอกรหัส</button> ` +
+          `<a href="${trackUrl}" class="btn-outline" style="margin-left:0.35rem;padding:0.35rem 0.75rem;">ติดตามสถานะคำร้อง</a>` +
+          `</span><br>` +
+          `เบอร์ติดต่อที่บันทึก: <strong>${rawPhone || "-"}</strong> | แนบรูป ${photos.length} รูป | พิกัด ${lat.toFixed(6)}, ${lng.toFixed(6)} ` +
+          `(<a href="${entry.pin.googleMapsUrl}" target="_blank" rel="noopener noreferrer">เปิด Google Maps</a>)` +
+          syncNoteHtml;
+      });
+    })();
+  </script>
+</body>
+</html>
